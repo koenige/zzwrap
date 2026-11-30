@@ -363,7 +363,12 @@ function wrap_send_cache($age = 0, $log_error = true) {
 	}
 	
 	// is it a cached redirect? that's it. exit.
-	if (!$has_content) return true;
+	if (!$has_content) {
+		wrap_cache_header();
+		header_remove('X-Local-Filename');
+		wrap_log_uri();
+		exit;
+	}
 
 	// Content-Length HTTP header
 	if (!wrap_http_header('content_length')) {
@@ -523,6 +528,9 @@ function wrap_cache_get_header($file, $type, $send = false) {
 		$req_value = trim(substr($header, strpos($header, ': ')+1));
 		if (!$sent AND $send) {
 			header($header);
+			// CGI’s Status: header is not being reflected by http_response_code()
+			if (preg_match('~^Status:\s+(\d{3})\b~i', trim($header), $matches))
+				http_response_code((int) $matches[1]);
 			wrap_http_header(str_replace('-', '_', $req_header), $req_value);
 		}
 		if ($req_header === $type) {

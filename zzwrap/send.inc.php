@@ -652,7 +652,7 @@ function wrap_quit($statuscode = 404, $error_msg = '', $page = []) {
  */
 function wrap_log_uri($status = 0) {
 	if (!$status)
-		$status = wrap_page_meta('http_status') ?? 200;
+		$status = wrap_page_meta('http_status') ?: http_response_code() ?: 200;
 
 	if (wrap_setting('http_log')) {
 		$logdir = sprintf('%s/access/%s/%s'
