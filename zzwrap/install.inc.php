@@ -520,8 +520,8 @@ function wrap_install_cfg($table) {
 				if (intval($value).'' === $value.'')
 					$values['ids'][] = $key.'_id';
 			} elseif (is_array($value)) {
-				foreach ($value as $subkey => $subvalue)
-					$values['POST']['parameters'][] = sprintf('%s[%s]=%s', $key, $subkey, $subvalue);
+				foreach (wrap_install_cfg_parameters($key, $value) as $parameter)
+					$values['POST']['parameters'][] = $parameter;
 			} else {
 				$values['POST']['parameters'][] = sprintf('%s=%s', $key, $value);
 			}
@@ -545,4 +545,24 @@ function wrap_install_cfg($table) {
 		$ids[$ops['id']] = $identifier;
 	}
 	return $ids;
+}
+
+/**
+ * flatten a nested cfg value into parameter assignments
+ *
+ * @param string $key
+ * @param array $value
+ * @return array
+ */
+function wrap_install_cfg_parameters($key, $value) {
+	$parameters = [];
+	foreach ($value as $subkey => $subvalue) {
+		$name = sprintf('%s[%s]', $key, $subkey);
+		if (is_array($subvalue)) {
+			$parameters = array_merge($parameters, wrap_install_cfg_parameters($name, $subvalue));
+			continue;
+		}
+		$parameters[] = sprintf('%s=%s', $name, $subvalue);
+	}
+	return $parameters;
 }
