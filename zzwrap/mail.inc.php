@@ -306,16 +306,17 @@ function wrap_mail_valid($e_mail, $mail_check_mx = true) {
 }
 
 /**
- * log mail in mail.log
+ * log mail in the current year's mail log
  *
  * @param array $mail
  * @param array $additional_headers
- * @param string $logfile (optional)
+ * @param string $logfile (optional) path inside the log folder
  * @return void
  */
 function wrap_mail_log($mail, $additional_headers, $logfile = '') {
-	if (!$logfile) $logfile = 'mail.log';
-	$logfile = wrap_setting('log_dir').'/'.$logfile;
+	if (!$logfile) $logfile = wrap_mail_log_file();
+	else $logfile = wrap_setting('log_dir').'/'.$logfile;
+	if (!$logfile) return;
 	wrap_mkdir(dirname($logfile));
 	if (!file_exists($logfile)) touch($logfile);
 	
@@ -326,6 +327,18 @@ function wrap_mail_log($mail, $additional_headers, $logfile = '') {
 		.wrap_mail_separator();
 	$text = str_replace("\r\n", "\n", $text);
 	file_put_contents($logfile, $text, FILE_APPEND | LOCK_EX);
+}
+
+/**
+ * path of the mail log for one year
+ *
+ * @param string $year four digits, or "unknown"; current year if empty
+ * @return string
+ */
+function wrap_mail_log_file($year = '') {
+	if ($year === '') $year = date('Y');
+	if (!preg_match('/^(\d{4}|unknown)$/', $year)) return '';
+	return wrap_setting('log_dir').'/mail/'.$year.'.log';
 }
 
 /**
