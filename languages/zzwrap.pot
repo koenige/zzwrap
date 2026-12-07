@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Zugzwang Project -- zzwrap module\n"
-"POT-Creation-Date: 2026-12-07 00:03+0000\n"
+"POT-Creation-Date: 2026-12-07 22:09+0000\n"
 "PO-Revision-Date: \n"
 "Language-Team: \n"
 "Language: en\n"
@@ -966,6 +966,7 @@ msgid "fallback"
 msgstr ""
 
 #: zzwrap/file.inc.php:25
+#: zzwrap/file.inc.php:108
 msgid "File %s is not writable."
 msgstr ""
 
@@ -975,6 +976,7 @@ msgid "No lines deleted."
 msgstr ""
 
 #: zzwrap/file.inc.php:35
+#: zzwrap/file.inc.php:114
 msgid "Cannot open %s for reading."
 msgstr ""
 
@@ -987,6 +989,8 @@ msgid "Cannot open temporary file for %s."
 msgstr ""
 
 #: zzwrap/file.inc.php:62
+#: zzwrap/file.inc.php:117
+#: zzwrap/file.inc.php:124
 msgid "Cannot write %s."
 msgstr ""
 

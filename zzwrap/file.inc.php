@@ -95,6 +95,87 @@ function wrap_file_delete_line_numbers($lines) {
 }
 
 /**
+ * deletes byte ranges from a file, moving the remaining parts forward in chunks
+ *
+ * file is rewritten in place and locked while moving, so appending writers
+ * with LOCK_EX wait and then append to the shortened file
+ * @param string $file path to file
+ * @param array $ranges list of ranges, each [first byte, length]
+ * @return string error message, empty string if successful
+ */
+function wrap_file_delete_bytes($file, $ranges) {
+	if (!is_writable($file))
+		return wrap_text('File %s is not writable.', ['values' => $file]);
+	if (!$ranges) return '';
+	usort($ranges, fn($a, $b) => $a[0] <=> $b[0]);
+
+	$handle = fopen($file, 'r+b');
+	if (!$handle)
+		return wrap_text('Cannot open %s for reading.', ['values' => $file]);
+	if (!flock($handle, LOCK_EX)) {
+		fclose($handle);
+		return wrap_text('Cannot write %s.', ['values' => $file]);
+	}
+
+	$success = wrap_file_delete_bytes_move($handle, $ranges);
+	flock($handle, LOCK_UN);
+	fclose($handle);
+	if (!$success)
+		return wrap_text('Cannot write %s.', ['values' => $file]);
+	return '';
+}
+
+/**
+ * move the parts of a file outside the ranges forward and cut off the rest
+ *
+ * ranges are checked against the file size before anything is moved,
+ * because the file cannot be restored once parts were overwritten
+ * @param resource $handle file opened for reading and writing
+ * @param array $ranges list of ranges sorted by first byte, each [first byte, length]
+ * @return bool
+ */
+function wrap_file_delete_bytes_move($handle, $ranges) {
+	$size = fstat($handle)['size'];
+	foreach ($ranges as $range)
+		if ($range[0] > $size) return false;
+
+	$read = 0;
+	$write = 0;
+	foreach ($ranges as $range) {
+		if (!wrap_file_move_bytes($handle, $read, $write, $range[0] - $read))
+			return false;
+		$read = max($read, $range[0] + $range[1]);
+	}
+	if (!wrap_file_move_bytes($handle, $read, $write, $size - $read))
+		return false;
+	if (!ftruncate($handle, $write)) return false;
+	return fflush($handle);
+}
+
+/**
+ * move a part of a file to an earlier position in the same file
+ *
+ * @param resource $handle
+ * @param int $read first byte to move
+ * @param int $write position to move it to, advanced by bytes written
+ * @param int $length
+ * @return bool
+ */
+function wrap_file_move_bytes($handle, $read, &$write, $length) {
+	while ($length > 0) {
+		fseek($handle, $read);
+		$chunk = fread($handle, min($length, 1024 * 1024));
+		if ($chunk === false OR $chunk === '') return false;
+		fseek($handle, $write);
+		if (fwrite($handle, $chunk) !== strlen($chunk)) return false;
+		$read += strlen($chunk);
+		$write += strlen($chunk);
+		$length -= strlen($chunk);
+	}
+	return true;
+}
+
+/**
  * read custom log files, separated by space
  *
  * @param string $file
