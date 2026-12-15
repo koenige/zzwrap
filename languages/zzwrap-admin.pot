@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Zugzwang Project -- zzwrap module\n"
-"POT-Creation-Date: 2026-12-07 23:36+0000\n"
+"POT-Creation-Date: 2026-12-15 11:45+0000\n"
 "PO-Revision-Date: \n"
 "Language-Team: \n"
 "Language: en\n"
@@ -468,27 +468,27 @@ msgstr ""
 msgid "Display title or label for this entry"
 msgstr ""
 
-#: configuration/cfg.cfg:618
+#: configuration/cfg.cfg:620
 msgid "To do, @todo"
 msgstr ""
 
-#: configuration/cfg.cfg:621
+#: configuration/cfg.cfg:623
 msgid "Values of this property are automatically translated"
 msgstr ""
 
-#: configuration/cfg.cfg:627
+#: configuration/cfg.cfg:629
 msgid "If a translation is missing, which .pot file gets the new msgid"
 msgstr ""
 
-#: configuration/cfg.cfg:633
+#: configuration/cfg.cfg:635
 msgid "Type of variable"
 msgstr ""
 
-#: configuration/cfg.cfg:668
+#: configuration/cfg.cfg:670
 msgid "URL value"
 msgstr ""
 
-#: configuration/cfg.cfg:673
+#: configuration/cfg.cfg:675
 msgid "Image format suitable for web display"
 msgstr ""
 
