@@ -660,7 +660,7 @@ function wrap_random_hash($length, $charset='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghi
     $str = '';
     $count = strlen($charset) - 1;
     while ($length--) {
-        $str .= $charset[mt_rand(0, $count)];
+        $str .= $charset[random_int(0, $count)];
     }
     return $str;
 }
