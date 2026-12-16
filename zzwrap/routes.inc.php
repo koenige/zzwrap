@@ -551,11 +551,13 @@ function wrap_path($route, $value = [], $settings = [], $testing = false, $setti
 	if (is_array($path)) {
 		if (!is_array($value)) $value = [$value];
 		$values = implode('/', $value);
+		// sub-route keys have hyphens and spaces replaced, see wrap_routes_write_brick()
+		$values_key = str_replace(['-', ' '], '_', $values);
 		$subkey = '';
 		$subpath = '';
 		foreach ($path as $key => $route_path) {
 			if (!$route_path) continue;
-			if ($values !== $key && !str_starts_with($values, $key.'/')) continue;
+			if ($values_key !== $key && !str_starts_with($values_key, $key.'/')) continue;
 			if (strlen($key) <= strlen($subkey)) continue;
 			$subkey = $key;
 			$subpath = $route_path;

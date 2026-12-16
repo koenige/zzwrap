@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Zugzwang Project -- zzwrap module\n"
-"POT-Creation-Date: 2026-12-15 11:45+0000\n"
+"POT-Creation-Date: 2026-12-16 12:07+0000\n"
 "PO-Revision-Date: \n"
 "Language-Team: \n"
 "Language: en\n"
@@ -2090,7 +2090,7 @@ msgstr ""
 msgid "No route found for `%s`."
 msgstr ""
 
-#: zzwrap/routes.inc.php:644
+#: zzwrap/routes.inc.php:646
 msgid "Calling for path `%s` for non-existent website `%s`."
 msgstr ""
 
