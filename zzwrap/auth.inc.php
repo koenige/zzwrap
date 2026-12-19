@@ -489,7 +489,7 @@ function wrap_login_external_sync($data, $settings) {
 		'password' => wrap_random_hash(24),
 		'login_category_id' => $settings['category_id']
 	];
-	$login_id = zzform_insert('logins', $values);
+	$login_id = zzform_insert('logins', $line);
 	if (!$login_id)
 		wrap_error([
 			'Unable to add external login for username %s and category ID %d',
