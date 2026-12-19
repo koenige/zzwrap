@@ -74,6 +74,18 @@ function wrap_setting_delete($key) {
 }
 
 /**
+ * check if setting is set by website, configuration or database
+ * defaults from settings.cfg do not count
+ *
+ * @param string $key
+ * @return bool
+ */
+function wrap_setting_is_set($key) {
+	global $zz_setting;
+	return !is_null(wrap_setting_key_read($zz_setting, $key));
+}
+
+/**
  * gets setting from configuration (default: zz_setting)
  *
  * @param string $key
