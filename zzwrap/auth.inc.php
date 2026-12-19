@@ -265,6 +265,28 @@ function wrap_login($login) {
 }
 
 /**
+ * get login from foreign source via auth_login_foreign query
+ *
+ * if `login_foreign_ids` is set, the query expects the ID of the foreign
+ * source as first parameter
+ * @param string $username
+ * @return array
+ */
+function wrap_login_foreign($username) {
+	$sql = wrap_sql_query('auth_login_foreign');
+	if (!$sql) return [];
+	$username = wrap_db_escape($username);
+
+	if (!wrap_setting('login_foreign_ids'))
+		return wrap_db_fetch(sprintf($sql, $username));
+	foreach (wrap_setting('login_foreign_ids') as $id) {
+		$user_login = wrap_db_fetch(sprintf($sql, $id, $username));
+		if ($user_login) return $user_login;
+	}
+	return [];
+}
+
+/**
  * check login credentials against website, get userdata
  *
  * @param array $login
@@ -702,18 +724,8 @@ function wrap_password_token($username = '', $secret_key = 'login_key') {
 		// get password, even if it is empty
 		$sql = sprintf(wrap_sql_login(), $username);
 		$userdata = wrap_db_fetch($sql);
-		if (!$userdata AND $sql = wrap_sql_query('auth_login_foreign')) {
-			if ($login_foreign_ids = wrap_setting('login_foreign_ids')) {
-				foreach ($login_foreign_ids as $id) {
-					$sql = sprintf($sql, $id, $username);
-					$userdata = wrap_db_fetch($sql);
-					if ($userdata) break;
-				}
-			} else {
-				$sql = sprintf($sql, $username);
-				$userdata = wrap_db_fetch($sql);
-			}
-		}
+		if (!$userdata)
+			$userdata = wrap_login_foreign($username);
 		if (!$userdata AND $sql = wrap_sql_query('auth_login_user_id')) {
 			$sql = sprintf($sql, $username);
 			$userdata = wrap_db_fetch($sql);
