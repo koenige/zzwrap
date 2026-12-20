@@ -1750,35 +1750,35 @@ msgstr ""
 msgid "Your IP address %s is not in the allowed range."
 msgstr ""
 
-#: zzwrap/auth.inc.php:337
+#: zzwrap/auth.inc.php:339
 msgid "Login %s (ID %d) was added but cannot be read via `auth_login_foreign`."
 msgstr ""
 
-#: zzwrap/auth.inc.php:551
+#: zzwrap/auth.inc.php:553
 msgid "Login via %s is currently not supported."
 msgstr ""
 
-#: zzwrap/auth.inc.php:593
+#: zzwrap/auth.inc.php:595
 msgid "Unable to add external login for username %s and category ID %d"
 msgstr ""
 
-#: zzwrap/auth.inc.php:792
+#: zzwrap/auth.inc.php:794
 msgid "No username found for password token"
 msgstr ""
 
-#: zzwrap/auth.inc.php:833
+#: zzwrap/auth.inc.php:835
 msgid "A password was requested for e-mail %s, but there was no login in the database."
 msgstr ""
 
-#: zzwrap/auth.inc.php:839
+#: zzwrap/auth.inc.php:841
 msgid "A password was requested for e-mail %s, but the login is disabled."
 msgstr ""
 
-#: zzwrap/auth.inc.php:847
+#: zzwrap/auth.inc.php:849
 msgid "Password reminder cannot be sent, no token was generated."
 msgstr ""
 
-#: zzwrap/auth.inc.php:917
+#: zzwrap/auth.inc.php:919
 msgid "FORMAUTH login failed. Status %s."
 msgstr ""
 

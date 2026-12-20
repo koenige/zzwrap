@@ -855,7 +855,7 @@ msgid "The “Forgot password” link is not activated."
 msgstr ""
 
 #: zzbrick_request/login.inc.php:269
-#: zzwrap/auth.inc.php:827
+#: zzwrap/auth.inc.php:829
 msgid "The “Forgot password” query is missing."
 msgstr ""
 
@@ -892,13 +892,13 @@ msgstr ""
 msgid "Username:"
 msgstr ""
 
-#: zzwrap/auth.inc.php:697
+#: zzwrap/auth.inc.php:699
 msgid "Too many failed login attempts. Please wait %d second."
 msgid_plural "Too many failed login attempts. Please wait %d seconds."
 msgstr[0] ""
 msgstr[1] ""
 
-#: zzwrap/auth.inc.php:919
+#: zzwrap/auth.inc.php:921
 #: zzwrap/background.inc.php:180
 msgid "Data"
 msgstr ""

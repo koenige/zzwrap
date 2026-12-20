@@ -322,6 +322,8 @@ function wrap_login_remote_add($data, $type) {
 		'password' => '_dummy_', // dummy password, cannot be used
 		'password_change' => 'no'
 	];
+	if ($category_id = wrap_category_id('logins/'.$type, 'check'))
+		$line['login_category_id'] = $category_id;
 	$files = wrap_include('login');
 	foreach (wrap_functions($files, 'login_add') as $function) {
 		$fields = $function['function']($data, $type);
