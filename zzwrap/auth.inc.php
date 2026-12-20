@@ -12,6 +12,7 @@
  *		- wrap_session_stop()
  *	- wrap_register()
  *	- wrap_login()
+ *		- wrap_login_remote()
  *	- wrap_login_format()
  *	- wrap_auth_login_redirect()
  *
@@ -243,13 +244,8 @@ function wrap_login($login) {
 	// ... LDAP ...
 	// ... different database server ...
 	if (wrap_setting('ldap_login') AND !$logged_in) {
-		$files = wrap_include('login-ldap');
-		foreach (wrap_functions($files, 'login_ldap') as $function) {
-			$data = $function['function']($login);
-			if (!$data) continue;
-			$logged_in = true;
-			break;
-		}
+		$data = wrap_login_remote('ldap', $login);
+		if ($data) $logged_in = true;
 	}
 	if (wrap_setting('formauth_login') AND !$logged_in) {
 		$data = cms_login_formauth($login);
@@ -262,6 +258,86 @@ function wrap_login($login) {
 	if (!$logged_in) return false;
 	wrap_register(false, $data);
 	return true;
+}
+
+/**
+ * Login via remote server, add login to database if it does not exist yet
+ *
+ * user data comes from *_login_{$type}() in login-{$type}.inc.php,
+ * modules can add fields to a new login with *_login_add($data, $type)
+ * and add data after each login with *_login_register($data, $type),
+ * both in login.inc.php
+ * @param string $type type of remote server, e. g. ldap
+ * @param array $login
+ *		string 'username'
+ *		string 'password'
+ *		bool 'different_sign_on'
+ *		bool 'create_missing_user'
+ * @return array $data
+ */
+function wrap_login_remote($type, $login) {
+	// set variables for zzform
+	wrap_setting('log_username_default', strtoupper($type)); // for DB inserts
+
+	$data = [];
+	$files = wrap_include('login-'.$type);
+	foreach (wrap_functions($files, 'login_'.$type) as $function) {
+		$data = $function['function']($login);
+		if ($data) break;
+	}
+	if (!$data) return [];
+
+	$user_login = wrap_login_foreign($data['username']);
+	if (!$user_login) {
+		// remote login with check of existing user
+		if (!empty($login['different_sign_on']) AND empty($login['create_missing_user']))
+			return [];
+		$user_login = wrap_login_remote_add($data, $type);
+		if (!$user_login) return [];
+	}
+	// @todo update entries from foreign server if necessary
+	// NULL values, e. g. of a person not yet linked to the login, do not overwrite remote data
+	$data = array_merge($data, array_filter($user_login, fn($value) => !is_null($value)));
+
+	$files = wrap_include('login');
+	foreach (wrap_functions($files, 'login_register') as $function) {
+		$data = $function['function']($data, $type);
+		if (!$data) return [];
+	}
+
+	$data['password'] = false; // we do not need that anymore
+	return $data;
+}
+
+/**
+ * add login from remote server to database
+ *
+ * @param array $data user data from remote server
+ * @param string $type type of remote server
+ * @return array login data, result of auth_login_foreign query
+ */
+function wrap_login_remote_add($data, $type) {
+	$line = [
+		'username' => $data['username'],
+		'password' => '_dummy_', // dummy password, cannot be used
+		'password_change' => 'no'
+	];
+	$files = wrap_include('login');
+	foreach (wrap_functions($files, 'login_add') as $function) {
+		$fields = $function['function']($data, $type);
+		if ($fields === false) return [];
+		$line = array_merge($line, $fields);
+	}
+	$login_id = zzform_insert('logins', $line, E_USER_WARNING);
+	if (!$login_id) return [];
+
+	$user_login = wrap_login_foreign($data['username']);
+	if (!$user_login)
+		wrap_error([
+			'Login %s (ID %d) was added but cannot be read via `auth_login_foreign`.',
+			['values' => [$data['username'], $login_id]]
+		], E_USER_WARNING);
+	return $user_login;
 }
 
 /**
