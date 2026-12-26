@@ -11,7 +11,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Zugzwang Project -- zzwrap\n"
-"POT-Creation-Date: 2026-07-27 04:58+0000\n"
+"POT-Creation-Date: 2026-12-26 20:42+0000\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Gustaf Mossakowski <gustaf@koenige.org>\n"
 "Language-Team: \n"
@@ -20,7 +20,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: Poedit 3.10\n"
 
 # Points of the compass
 #: configuration/bearings.tsv:15
@@ -858,7 +858,7 @@ msgid "Method:"
 msgstr "Methode:"
 
 #: templates/error-footer-mail.template.txt:19
-#: zzwrap/errorhandling.inc.php:1196
+#: zzwrap/errorhandling.inc.php:1368
 msgid "IP:"
 msgstr "IP:"
 
@@ -867,7 +867,7 @@ msgid "Browser:"
 msgstr "Browser:"
 
 #: templates/error-footer-mail.template.txt:22
-#: zzwrap/errorhandling.inc.php:1198
+#: zzwrap/errorhandling.inc.php:1370
 msgid "unknown"
 msgstr "unbekannt"
 
@@ -911,7 +911,7 @@ msgstr "Passwort oder Benutzername falsch. Bitte versuchen Sie es erneut."
 msgid "The “Forgot password” link is not activated."
 msgstr "Der „Passwort vergessen“-Link ist nicht aktiv."
 
-#: zzbrick_request/login.inc.php:269 zzwrap/auth.inc.php:734
+#: zzbrick_request/login.inc.php:269 zzwrap/auth.inc.php:829
 msgid "The “Forgot password” query is missing."
 msgstr "Die Abfrage „Passwort vergessen“ fehlt."
 
@@ -935,7 +935,7 @@ msgstr "Tests für %s"
 msgid "Tests"
 msgstr "Tests"
 
-#: zzwrap/access.inc.php:258
+#: zzwrap/access.inc.php:285
 msgid "You need `%s` access rights. (Login: %s)"
 msgstr "Sie benötigen `%s` Zugriffsrechte. (Login: %s)"
 
@@ -947,7 +947,7 @@ msgstr "Vergessenes Passwort"
 msgid "Username:"
 msgstr "Benutzername:"
 
-#: zzwrap/auth.inc.php:594
+#: zzwrap/auth.inc.php:699
 msgid "Too many failed login attempts. Please wait %d second."
 msgid_plural "Too many failed login attempts. Please wait %d seconds."
 msgstr[0] ""
@@ -955,35 +955,31 @@ msgstr[0] ""
 msgstr[1] ""
 "Zu viele fehlgeschlagene Anmeldeversuche. Bitte warten Sie %d Sekunden."
 
-#: zzwrap/auth.inc.php:826 zzwrap/background.inc.php:142
+#: zzwrap/auth.inc.php:921 zzwrap/background.inc.php:180
 msgid "Data"
 msgstr "Daten"
 
-#: zzwrap/background.inc.php:89
+#: zzwrap/background.inc.php:90
 msgid "not found"
 msgstr "nicht gefunden"
 
-#: zzwrap/core.inc.php:654
+#: zzwrap/core.inc.php:669
 msgid "You sent the null character in your data. No use for that."
 msgstr "Sie haben das Nullzeichen in Ihren Daten gesendet. Das ist sinnlos."
 
-#: zzwrap/database.inc.php:275
-msgid "Warnings"
-msgstr "Warnungen"
-
-#: zzwrap/database.inc.php:276 zzwrap/database.inc.php:314
+#: zzwrap/database.inc.php:277 zzwrap/database.inc.php:319
 msgid "SQL"
 msgstr "SQL"
 
-#: zzwrap/database.inc.php:313
+#: zzwrap/database.inc.php:318
 msgid "Message"
 msgstr "Nachricht"
 
-#: zzwrap/database.inc.php:560
+#: zzwrap/database.inc.php:565
 msgid "Fields <code>%s</code> are missing in SQL query"
 msgstr "In der SQL-Abfrage fehlen Felder: <code>%s</code>"
 
-#: zzwrap/defaults.inc.php:186
+#: zzwrap/defaults.inc.php:148
 msgid "Forwarded servername %s is not in configuration"
 msgstr ""
 "Der weitergeleitete Servername %s ist nicht in der Konfiguration enthalten"
@@ -996,15 +992,15 @@ msgstr "Nutzer"
 msgid "Error on website"
 msgstr "Fehler auf der Website"
 
-#: zzwrap/errorhandling.inc.php:577
+#: zzwrap/errorhandling.inc.php:710
 msgid "URL"
 msgstr "URL"
 
-#: zzwrap/errorhandling.inc.php:578
+#: zzwrap/errorhandling.inc.php:711
 msgid "Script"
 msgstr "Skript"
 
-#: zzwrap/errorhandling.inc.php:618
+#: zzwrap/errorhandling.inc.php:751
 msgid ""
 "Please try to find the content you were looking for from our <a "
 "href=\"%s\">main page</a>."
@@ -1013,15 +1009,15 @@ msgstr ""
 "href=\"%s\">unsere Hauptseite</a> zu finden."
 
 # HTTP Status Code 500
-#: zzwrap/errorhandling.inc.php:730
+#: zzwrap/errorhandling.inc.php:866
 msgid "Unsupported server protocol (%s)"
 msgstr "Server-Protokoll wird nicht unterstützt (%s)"
 
-#: zzwrap/errorhandling.inc.php:1198
+#: zzwrap/errorhandling.inc.php:1370
 msgid "User agent:"
 msgstr "User-Agent:"
 
-#: zzwrap/errorhandling.inc.php:1200
+#: zzwrap/errorhandling.inc.php:1372
 msgid "Referring URL:"
 msgstr "Verweisende URL:"
 
@@ -1029,19 +1025,31 @@ msgstr "Verweisende URL:"
 msgid "fallback"
 msgstr ""
 
-#: zzwrap/file.inc.php:26
+#: zzwrap/file.inc.php:25 zzwrap/file.inc.php:108
 msgid "File %s is not writable."
 msgstr "Datei %s ist nicht schreibbar."
 
-#: zzwrap/file.inc.php:27
+#: zzwrap/file.inc.php:27 zzwrap/file.inc.php:31
 msgid "No lines deleted."
 msgstr "Keine Zeilen gelöscht."
 
-#: zzwrap/file.inc.php:46 zzwrap/syndication.inc.php:1186
-msgid "Cannot open %s for writing."
-msgstr "Die Datei %s lässt sich nicht zum Schreiben öffnen."
+#: zzwrap/file.inc.php:35 zzwrap/file.inc.php:114
+msgid "Cannot open %s for reading."
+msgstr ""
 
-#: zzwrap/file.inc.php:52
+#: zzwrap/file.inc.php:41
+msgid "Cannot create temporary file for %s."
+msgstr ""
+
+#: zzwrap/file.inc.php:48
+msgid "Cannot open temporary file for %s."
+msgstr ""
+
+#: zzwrap/file.inc.php:62 zzwrap/file.inc.php:117 zzwrap/file.inc.php:124
+msgid "Cannot write %s."
+msgstr ""
+
+#: zzwrap/file.inc.php:66
 msgid "1 line deleted."
 msgid_plural "%d lines deleted."
 msgstr[0] "1 Zeile gelöscht."
@@ -1108,22 +1116,30 @@ msgid "1 year"
 msgstr "1 Jahr"
 
 # duration
-#: zzwrap/format.inc.php:639
+#: zzwrap/format.inc.php:644
 msgctxt "time"
 msgid "%s&nbsp;h"
 msgstr "%s&nbsp;Uhr"
 
 # duration
-#: zzwrap/format.inc.php:652
+#: zzwrap/format.inc.php:657
 msgctxt "time"
 msgid "%s–%s&nbsp;h"
 msgstr "%s–%s&nbsp;Uhr"
 
 # Separator for time (hours:minutes)
-#: zzwrap/format.inc.php:670
+#: zzwrap/format.inc.php:675
 msgctxt "time"
 msgid "%s:%s"
 msgstr "%s.%s"
+
+#: zzwrap/format.inc.php:1381
+msgid "%s above sea level"
+msgstr "%s über dem Meeresspiegel"
+
+#: zzwrap/format.inc.php:1383
+msgid "%s below sea level"
+msgstr "%s unter dem Meeresspiegel"
 
 # access
 #: zzwrap/http.inc.php:45
@@ -1134,11 +1150,11 @@ msgstr "Der Zugriff auf diese Website für Ihre IP-Adresse ist eingeschränkt."
 msgid "This website is currently offline."
 msgstr "Diese Website ist derzeit offline."
 
-#: zzwrap/http.inc.php:167
+#: zzwrap/http.inc.php:170
 msgid "This value for %s sent via HTTP must not be an array: %s"
 msgstr "Dieser über HTTP übermittelte Wert für %s darf kein Array sein: %s"
 
-#: zzwrap/http.inc.php:315
+#: zzwrap/http.inc.php:364
 msgid ""
 "HTTP Header spoofing detected. The client is attempting to impersonate "
 "localhost."
@@ -1146,7 +1162,7 @@ msgstr ""
 "HTTP-Header-Spoofing erkannt. Der Client versucht, sich als „localhost“ "
 "auszugeben."
 
-#: zzwrap/http.inc.php:330
+#: zzwrap/http.inc.php:367
 msgid ""
 "HTTP Header spoofing detected. The client uses an invalid forwarding IP "
 "address: %s"
@@ -1154,7 +1170,7 @@ msgstr ""
 "HTTP-Header-Spoofing erkannt. Der Client verwendet eine ungültige "
 "Weiterleitungs-IP-Adresse: %s"
 
-#: zzwrap/install.inc.php:234
+#: zzwrap/install.inc.php:228
 msgid "The main user could not be created."
 msgstr "Der Hauptbenutzer konnte nicht angelegt werden."
 
@@ -1174,39 +1190,39 @@ msgstr "Betreff"
 msgid "Parameters"
 msgstr "Parameter"
 
-#: zzwrap/nav.inc.php:930
+#: zzwrap/nav.inc.php:962
 msgid "Previous page"
 msgstr "Vorige Seite"
 
-#: zzwrap/nav.inc.php:932
+#: zzwrap/nav.inc.php:964
 msgid "Next page"
 msgstr "Nächste Seite"
 
-#: zzwrap/nav.inc.php:938 zzwrap/page.inc.php:712 zzwrap/page.inc.php:725
+#: zzwrap/nav.inc.php:970 zzwrap/page.inc.php:771 zzwrap/page.inc.php:784
 msgid "Overview"
 msgstr "Übersicht"
 
-#: zzwrap/page.inc.php:248
+#: zzwrap/page.inc.php:249
 msgid "Illegal value for XML HTTP request: %s"
 msgstr "Ungültiger Wert für XML-HTTP-Anfrage: %s"
 
-#: zzwrap/page.inc.php:509
+#: zzwrap/page.inc.php:552
 msgid "JSON error: %s"
 msgstr "JSON-Fehler: %s"
 
-#: zzwrap/pot.inc.php:372
+#: zzwrap/pot.inc.php:390
 msgid "Unknown package."
 msgstr "Unbekanntes Paket."
 
-#: zzwrap/pot.inc.php:394
+#: zzwrap/pot.inc.php:412
 msgid "Could not write file: %s"
 msgstr "Datei konnte nicht geschrieben werden: %s"
 
-#: zzwrap/pot.inc.php:404
+#: zzwrap/pot.inc.php:422
 msgid "No .pot files were changed."
 msgstr "Es wurden keine .pot-Dateien geändert."
 
-#: zzwrap/pot.inc.php:410
+#: zzwrap/pot.inc.php:428
 msgid "%d .pot file written."
 msgid_plural "%d .pot files written."
 msgstr[0] "%d .pot-Datei erstellt."
@@ -1216,15 +1232,19 @@ msgstr[1] "%d .pot-Dateien erstellt."
 msgid "Temporarily, a login is not possible."
 msgstr "Vorübergehend ist keine Anmeldung möglich."
 
-#: zzwrap/session.inc.php:234
+#: zzwrap/session.inc.php:235
 msgid "Don’t crumble my cookies."
 msgstr "Zerbröckle meine Kekse nicht."
 
-#: zzwrap/template.inc.php:154
+#: zzwrap/syndication.inc.php:1232
+msgid "Cannot open %s for writing."
+msgstr "Die Datei %s lässt sich nicht zum Schreiben öffnen."
+
+#: zzwrap/template.inc.php:156
 msgid "Template <code>%s</code> does not exist."
 msgstr "Vorlage <code>%s</code> existiert nicht."
 
-#: zzwrap/template.inc.php:159
+#: zzwrap/template.inc.php:161
 msgid "More than one template with the name <code>%s</code> exists."
 msgstr "Es gibt mehr als eine Vorlage mit dem Namen <code>%s</code>."
 
@@ -1233,6 +1253,14 @@ msgid "Invalid Request URI: %s%s"
 msgstr "Ungültige Anfrage-URI: %s%s"
 
 # check request
-#: zzwrap/url.inc.php:88
+#: zzwrap/url.inc.php:93
 msgid "URIs with more than %d slashes are not processed."
 msgstr "URIs mit mehr als %d Schrägstrichen werden nicht verarbeitet."
+
+#: zzwrap/url.inc.php:150
+msgid "Query string key is not valid %s: %s"
+msgstr ""
+
+#: zzwrap/url.inc.php:161
+msgid "Query string value is not valid %s: %s"
+msgstr ""

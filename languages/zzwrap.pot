@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Zugzwang Project -- zzwrap module\n"
-"POT-Creation-Date: 2026-12-19 23:21+0000\n"
+"POT-Creation-Date: 2026-12-26 20:42+0000\n"
 "PO-Revision-Date: \n"
 "Language-Team: \n"
 "Language: en\n"
@@ -1061,21 +1061,29 @@ msgid "1 year"
 msgstr ""
 
 # duration
-#: zzwrap/format.inc.php:643
+#: zzwrap/format.inc.php:644
 msgctxt "time"
 msgid "%s&nbsp;h"
 msgstr ""
 
 # duration
-#: zzwrap/format.inc.php:656
+#: zzwrap/format.inc.php:657
 msgctxt "time"
 msgid "%s–%s&nbsp;h"
 msgstr ""
 
 # Separator for time (hours:minutes)
-#: zzwrap/format.inc.php:674
+#: zzwrap/format.inc.php:675
 msgctxt "time"
 msgid "%s:%s"
+msgstr ""
+
+#: zzwrap/format.inc.php:1381
+msgid "%s above sea level"
+msgstr ""
+
+#: zzwrap/format.inc.php:1383
+msgid "%s below sea level"
 msgstr ""
 
 # access

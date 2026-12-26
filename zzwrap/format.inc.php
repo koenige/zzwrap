@@ -30,6 +30,7 @@
  *		wrap_gram()
  *		wrap_meters()
  *	wrap_bearing()
+ *	wrap_altitude()
  *	wrap_calc()
  *
  * @author Gustaf Mossakowski <gustaf@koenige.org>
@@ -1365,6 +1366,21 @@ function wrap_latitude($value, $format = 'dms') {
  */
 function wrap_longitude($value, $format = 'dms') {
 	return wrap_coordinate($value, 'lon', $format);
+}
+
+/**
+ * formats an altitude with meters and above/below sea level
+ *
+ * @param double $value
+ * @param int $precision
+ * @return string
+ */
+function wrap_altitude($value, $precision = 2) {
+	$formatted = wrap_meters(abs($value), $precision);
+	if ($value > 0) {
+		return wrap_text('%s above sea level', ['values' => [$formatted]]);
+	}
+	return wrap_text('%s below sea level', ['values' => [$formatted]]);
 }
 
 /**
