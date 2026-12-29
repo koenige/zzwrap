@@ -107,7 +107,9 @@ function wrap_file_delete_bytes($file, $ranges) {
 	if (!is_writable($file))
 		return wrap_text('File %s is not writable.', ['values' => $file]);
 	if (!$ranges) return '';
-	usort($ranges, fn($a, $b) => $a[0] <=> $b[0]);
+	usort($ranges, function ($a, $b) {
+		return $a[0] <=> $b[0];
+	});
 
 	$handle = fopen($file, 'r+b');
 	if (!$handle)

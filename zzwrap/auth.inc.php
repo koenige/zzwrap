@@ -297,7 +297,9 @@ function wrap_login_remote($type, $login) {
 	}
 	// @todo update entries from foreign server if necessary
 	// NULL values, e. g. of a person not yet linked to the login, do not overwrite remote data
-	$data = array_merge($data, array_filter($user_login, fn($value) => !is_null($value)));
+	$data = array_merge($data, array_filter($user_login, function ($value) {
+		return !is_null($value);
+	}));
 
 	$files = wrap_include('login');
 	foreach (wrap_functions($files, 'login_register') as $function) {
