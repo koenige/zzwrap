@@ -51,6 +51,19 @@
             ]
         }
     ],
+    "javascript": [
+        {
+            "title": "JavaScript",
+            "language": "en",
+            "package": "zzwrap",
+            "filename": "help/JavaScript.md",
+            "identifier": "javascript",
+            "type": "md",
+            "audience": [
+                "programmer"
+            ]
+        }
+    ],
     "modules": [
         {
             "title": "Modules",

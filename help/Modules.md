@@ -76,7 +76,8 @@ This folder is for your own JavaScript files. It is recommended to put
 complete external JavaScript libraries inside the folder
 `/www/_behaviour`. A file `/behaviour/test.js` can be accessed via this
 URL: `example.org/_behaviour/example/test.js`. It is treated as a
-zzbrick template, you can put %\%\% blocks inside it.
+zzbrick template, you can put %\%\% blocks inside it. Function names
+are described in [JavaScript](javascript).
 
 ### Folder `/configuration`
 
