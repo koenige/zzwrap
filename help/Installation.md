@@ -6,7 +6,7 @@
 # https://www.zugzwang.org/modules/zzwrap
 #
 # @author Gustaf Mossakowski <gustaf@koenige.org>
-# @copyright Copyright © 2024-2025 Gustaf Mossakowski
+# @copyright Copyright © 2024-2026 Gustaf Mossakowski
 # @license http://opensource.org/licenses/lgpl-3.0.html LGPL-3.0
 #
 # Variables
@@ -64,7 +64,6 @@ modules:
   * PHP Markdown, <https://github.com/michelf/php-markdown>
   * Pagedown Markdown editor and converter,
   <https://github.com/StackExchange/pagedown>
-* vxJS JavaScript Library, <https://github.com/Vectrex/vxJS>
 
 ## Setup
 
@@ -151,7 +150,6 @@ in your example.org folder like this:
     git submodule add -b main git@github.com:koenige/modules-media _inc/modules/media
 
     git submodule add -b lib git@github.com:michelf/php-markdown _inc/library/markdown-extra
-    git submodule add -b master git@github.com:Vectrex/vxJS www/_behaviour/vxjs
 
     cp _inc/modules/zzwrap/www/.htaccess www
     cp -r _inc/modules/zzwrap/www/_scripts www/_scripts
