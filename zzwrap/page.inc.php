@@ -11,7 +11,7 @@
  *	wrap_htmlout_page()				-- outputs webpage from %%%-template in HTML
  *
  * @author Gustaf Mossakowski <gustaf@koenige.org>
- * @copyright Copyright © 2007-2026 Gustaf Mossakowski
+ * @copyright Copyright © 2007-2027 Gustaf Mossakowski
  * @license http://opensource.org/licenses/lgpl-3.0.html LGPL-3.0
  */
 
@@ -287,7 +287,31 @@ function wrap_page_defaults($page) {
 	!empty($page['project']) OR $page['project'] = wrap_text(wrap_setting('project'), ['ignore_missing_translation' => true]);
 	!empty($page['status']) OR $page['status'] = 200;
 	!empty($page['lang']) OR $page['lang'] = wrap_setting('lang');
+	$page = wrap_page_extra_bricks($page);
 	$page = wrap_page_title($page);
+	return $page;
+}
+
+/**
+ * add values set with %%% extra … %%% to $page['extra']
+ *
+ * values are added to values that were set in PHP, they do not replace them
+ *
+ * @param array $page
+ * @return array
+ */
+function wrap_page_extra_bricks($page) {
+	foreach (wrap_page_meta('extra') ?? [] as $key => $values) {
+		if ($values) {
+			$existing = $page['extra'][$key] ?? [];
+			if (!is_array($existing)) $existing = [$existing];
+			$page['extra'][$key] = array_values(array_unique(array_merge($existing, $values)));
+		} elseif (empty($page['extra'][$key])) {
+			$page['extra'][$key] = true;
+		}
+		// simple access to extra, same as in brick_format()
+		$page['extra_'.$key] = is_array($page['extra'][$key]) ? true : $page['extra'][$key];
+	}
 	return $page;
 }
 
