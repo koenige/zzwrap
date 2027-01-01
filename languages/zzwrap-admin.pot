@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Zugzwang Project -- zzwrap module\n"
-"POT-Creation-Date: 2027-01-01 10:19+0000\n"
+"POT-Creation-Date: 2027-01-01 13:25+0000\n"
 "PO-Revision-Date: \n"
 "Language-Team: \n"
 "Language: en\n"
@@ -57,7 +57,7 @@ msgid "Key for the SHA-256 checksum of a file in the list of files of a source"
 msgstr ""
 
 #: configuration/cfg.cfg:52
-msgid "Compatible versions of a JavaScript library: `1` = 1.x.x, `1.9` = 1.9.x, `<0.13` = below 0.13"
+msgid "Compatible versions of a library: `1` = 1.x.x, `1.9` = 1.9.x, `<0.13` = below 0.13"
 msgstr ""
 
 #: configuration/cfg.cfg:57
@@ -201,334 +201,350 @@ msgid "URL of a single file of a package, with placeholders {package}, {version}
 msgstr ""
 
 #: configuration/cfg.cfg:259
-msgid "Folders or files of a npm package that are installed"
+msgid "Folders or files of a package that are installed; use the local filename as key if the file has a different name at the source"
 msgstr ""
 
-#: configuration/cfg.cfg:264
+#: configuration/cfg.cfg:266
 msgid "Filetype identifier for filetree display"
 msgstr ""
 
-#: configuration/cfg.cfg:268
+#: configuration/cfg.cfg:270
 msgid "Group classification for related filetypes"
 msgstr ""
 
-#: configuration/cfg.cfg:272
+#: configuration/cfg.cfg:274
 msgid "Script path for form processing"
 msgstr ""
 
-#: configuration/cfg.cfg:277
+#: configuration/cfg.cfg:279
 msgid "Name of group that has access"
 msgstr ""
 
-#: configuration/cfg.cfg:282
+#: configuration/cfg.cfg:284
 msgid "Content contains or allows HTML markup"
 msgstr ""
 
-#: configuration/cfg.cfg:287
+#: configuration/cfg.cfg:289
 msgid "File format can be used in HTML <audio> tag"
 msgstr ""
 
-#: configuration/cfg.cfg:292
+#: configuration/cfg.cfg:294
 msgid "File format can be used in HTML <video> tag"
 msgstr ""
 
-#: configuration/cfg.cfg:297
+#: configuration/cfg.cfg:299
 msgid "Ignore query string parameters in URLs"
 msgstr ""
 
-#: configuration/cfg.cfg:302
+#: configuration/cfg.cfg:304
 msgid "When checking this access key, also accept usergroups (and config group) from these keys; one level only, includes and conditions of listed keys are not applied recursively"
 msgstr ""
 
-#: configuration/cfg.cfg:308
+#: configuration/cfg.cfg:310
 msgid "Request a value for this variable during installation"
 msgstr ""
 
-#: configuration/cfg.cfg:313
+#: configuration/cfg.cfg:315
 msgid "Request folder path for this variable during installation"
 msgstr ""
 
-#: configuration/cfg.cfg:318
+#: configuration/cfg.cfg:320
 msgid "Default value prefilled on install form; not used at runtime"
 msgstr ""
 
-#: configuration/cfg.cfg:323
+#: configuration/cfg.cfg:325
 msgid "Path that must exist at install; for bool settings, writes true or false to _settings"
 msgstr ""
 
-#: configuration/cfg.cfg:327
+#: configuration/cfg.cfg:329
 msgid "Type of array keys, with list = 1"
 msgstr ""
 
-#: configuration/cfg.cfg:332
+#: configuration/cfg.cfg:334
 msgid "Allow to set language specific settings, e. g. key[en]=English version"
 msgstr ""
 
-#: configuration/cfg.cfg:336
+#: configuration/cfg.cfg:338
 msgid "List of error levels"
 msgstr ""
 
-#: configuration/cfg.cfg:340
+#: configuration/cfg.cfg:342
 msgid "Filetype may contain outbound links and serve as HTTP Referer"
 msgstr ""
 
-#: configuration/cfg.cfg:345
+#: configuration/cfg.cfg:347
 msgid "Inherit standard and forced values from another field type section; keys in this section override"
 msgstr ""
 
-#: configuration/cfg.cfg:350
+#: configuration/cfg.cfg:352
 msgid "Variable is an array"
 msgstr ""
 
-#: configuration/cfg.cfg:362
+#: configuration/cfg.cfg:364
+msgid "Key for the list of files in the data of a source"
+msgstr ""
+
+#: configuration/cfg.cfg:368
 msgid "URL with the list of all files of a package, with placeholders {package}, {version}"
 msgstr ""
 
-#: configuration/cfg.cfg:367
+#: configuration/cfg.cfg:373
 msgid "For zzform, this variable controls the display of the zzform list view"
 msgstr ""
 
-#: configuration/cfg.cfg:373
+#: configuration/cfg.cfg:379
 msgid "Setting is only relevant locally, not for deployment"
 msgstr ""
 
-#: configuration/cfg.cfg:378
+#: configuration/cfg.cfg:384
 msgid "Enable or disable logging for this operation"
 msgstr ""
 
-#: configuration/cfg.cfg:383
+#: configuration/cfg.cfg:389
 msgid "Maximum value for a number"
 msgstr ""
 
-#: configuration/cfg.cfg:388
+#: configuration/cfg.cfg:394
 msgid "Internal area menu group for this route"
 msgstr ""
 
-#: configuration/cfg.cfg:395
+#: configuration/cfg.cfg:401
 msgid "Link description in internal area menu (after the link title)"
 msgstr ""
 
-#: configuration/cfg.cfg:401
+#: configuration/cfg.cfg:407
 msgid "Sort priority 0–10 in internal area menu, 10 = top"
 msgstr ""
 
-#: configuration/cfg.cfg:406
+#: configuration/cfg.cfg:412
 msgid "Link title in internal area menu"
 msgstr ""
 
-#: configuration/cfg.cfg:412
+#: configuration/cfg.cfg:418
 msgid "MIME type(s) for this filetype"
 msgstr ""
 
-#: configuration/cfg.cfg:417
+#: configuration/cfg.cfg:423
 msgid "Minimum value for a number"
 msgstr ""
 
-#: configuration/cfg.cfg:422
+#: configuration/cfg.cfg:428
+msgid "URL of a file of a library at a second source that is used for comparison, with placeholders {version}, {file}"
+msgstr ""
+
+#: configuration/cfg.cfg:433
 msgid "Module(s) that must be installed for this setting; or module(s) activated with this package (package.cfg only)"
 msgstr ""
 
-#: configuration/cfg.cfg:429
+#: configuration/cfg.cfg:440
 msgid "This variable has been moved to another key name"
 msgstr ""
 
-#: configuration/cfg.cfg:434
+#: configuration/cfg.cfg:445
 msgid "This variable has been moved to a $zz array key"
 msgstr ""
 
-#: configuration/cfg.cfg:438
+#: configuration/cfg.cfg:449
 msgid "File format supports multiple pages or frames"
 msgstr ""
 
-#: configuration/cfg.cfg:443
+#: configuration/cfg.cfg:454
 msgid "Which frame/page number to use for thumbnail generation"
 msgstr ""
 
-#: configuration/cfg.cfg:448
+#: configuration/cfg.cfg:459
 msgid "Name identifier for this entry"
 msgstr ""
 
-#: configuration/cfg.cfg:455
+#: configuration/cfg.cfg:466
 msgid "Do not automatically initialize this variable"
 msgstr ""
 
-#: configuration/cfg.cfg:460
+#: configuration/cfg.cfg:471
 msgid "Do not initialize this variable during standard initialization"
 msgstr ""
 
-#: configuration/cfg.cfg:465
+#: configuration/cfg.cfg:476
 msgid "Do not trim whitespace from this value"
 msgstr ""
 
-#: configuration/cfg.cfg:470
-msgid "Name of npm package of a JavaScript library, if it is different from the name of the folder"
-msgstr ""
-
-#: configuration/cfg.cfg:475
+#: configuration/cfg.cfg:481
 msgid "What happens if a query string is invalid; `package.action` calls a function of a package, e. g. zzform.404"
 msgstr ""
 
-#: configuration/cfg.cfg:483
+#: configuration/cfg.cfg:489
+msgid "Name of the package of a library in its registry, if it is different from the name of the folder"
+msgstr ""
+
+#: configuration/cfg.cfg:495
 msgid "This variable can be passed as a page parameter in the URL"
 msgstr ""
 
-#: configuration/cfg.cfg:488
+#: configuration/cfg.cfg:500
+msgid "URL of a webpage about a package, with placeholder {package}"
+msgstr ""
+
+#: configuration/cfg.cfg:505
 msgid "Root category path for an admin-editable subtree (module page link)"
 msgstr ""
 
-#: configuration/cfg.cfg:494
+#: configuration/cfg.cfg:511
 msgid "Key for the path of a file in the list of files of a source"
 msgstr ""
 
-#: configuration/cfg.cfg:498
+#: configuration/cfg.cfg:515
 msgid "Regular expression the value must match"
 msgstr ""
 
-#: configuration/cfg.cfg:502
+#: configuration/cfg.cfg:519
 msgid "File format can be analyzed with pdfinfo tool"
 msgstr ""
 
-#: configuration/cfg.cfg:507
+#: configuration/cfg.cfg:524
 msgid "PHP constant identifier for this filetype"
 msgstr ""
 
-#: configuration/cfg.cfg:511
+#: configuration/cfg.cfg:528
 msgid "Register these settings in a first round before all other settings"
 msgstr ""
 
-#: configuration/cfg.cfg:516
+#: configuration/cfg.cfg:533
 msgid "Field type is presentational; not a normal editable database column"
 msgstr ""
 
-#: configuration/cfg.cfg:521
+#: configuration/cfg.cfg:538
 msgid "This is a private setting, not for public configuration"
 msgstr ""
 
-#: configuration/cfg.cfg:526
+#: configuration/cfg.cfg:543
 msgid "For zzform, this variable controls the display of the zzform record view"
 msgstr ""
 
-#: configuration/cfg.cfg:531
-msgid "Registry whose packages are delivered by this source"
+#: configuration/cfg.cfg:548
+msgid "Registry of a library or registry whose packages are delivered by a source"
 msgstr ""
 
-#: configuration/cfg.cfg:536
+#: configuration/cfg.cfg:555
 msgid "Additional remarks or notes about this variable"
 msgstr ""
 
-#: configuration/cfg.cfg:540
+#: configuration/cfg.cfg:559
 msgid "This variable must be set"
 msgstr ""
 
-#: configuration/cfg.cfg:546
+#: configuration/cfg.cfg:565
 msgid "Route key used instead of url"
 msgstr ""
 
-#: configuration/cfg.cfg:550
+#: configuration/cfg.cfg:569
 msgid "Scope(s) where this variable can be set"
 msgstr ""
 
-#: configuration/cfg.cfg:561
+#: configuration/cfg.cfg:580
 msgid "Path to script for processing"
 msgstr ""
 
-#: configuration/cfg.cfg:566
+#: configuration/cfg.cfg:585
 msgid "Link to another variable that does something similar, @see"
 msgstr ""
 
-#: configuration/cfg.cfg:571
+#: configuration/cfg.cfg:590
 msgid "INI section name for this field in multi-section .cfg files; omit when the section name varies per entry (e.g. setting keys in settings.cfg); when file[] lists several cfg files, section applies only where relevant"
 msgstr ""
 
-#: configuration/cfg.cfg:575
+#: configuration/cfg.cfg:594
 msgid "Store this setting globally (website_id = 1) when running multiple websites"
 msgstr ""
 
-#: configuration/cfg.cfg:580
+#: configuration/cfg.cfg:599
 msgid "Field name for source record identifier in synchronization"
 msgstr ""
 
-#: configuration/cfg.cfg:585
+#: configuration/cfg.cfg:604
 msgid "Function for processing raw SPARQL results"
 msgstr ""
 
-#: configuration/cfg.cfg:590
+#: configuration/cfg.cfg:609
 msgid "SPARQL endpoint URI"
 msgstr ""
 
-#: configuration/cfg.cfg:595
+#: configuration/cfg.cfg:614
 msgid "SQL query or SQL-related configuration"
 msgstr ""
 
-#: configuration/cfg.cfg:600
+#: configuration/cfg.cfg:619
 msgid "Set a field property on the field definition when not already set"
 msgstr ""
 
-#: configuration/cfg.cfg:606
+#: configuration/cfg.cfg:625
 msgid "Sub-keys of this setting are defined in this configuration file; values of sub-keys with `list = 1` there are parsed for bracket notation"
 msgstr ""
 
-#: configuration/cfg.cfg:612
+#: configuration/cfg.cfg:631
 msgid "Nesting level where the sub-keys from subkeys_cfg start, e. g. 2 if a field name comes first"
 msgstr ""
 
-#: configuration/cfg.cfg:618
+#: configuration/cfg.cfg:637
 msgid "Category path segment(s) where this setting applies (with scope[] = categories)"
 msgstr ""
 
-#: configuration/cfg.cfg:623
+#: configuration/cfg.cfg:642
 msgid "Number of records to process per synchronization run"
 msgstr ""
 
-#: configuration/cfg.cfg:628
+#: configuration/cfg.cfg:647
 msgid "Short descriptive line about the package"
 msgstr ""
 
-#: configuration/cfg.cfg:635
-msgid "Version of a JavaScript library that was tested with the code of this package"
+#: configuration/cfg.cfg:654
+msgid "Folder in which a library is installed: public behaviour folder (default) or library folder for PHP libraries"
 msgstr ""
 
-#: configuration/cfg.cfg:639
+#: configuration/cfg.cfg:660
+msgid "Version of a library that was tested with the code of this package"
+msgstr ""
+
+#: configuration/cfg.cfg:664
 msgid "This variable is for testing purposes only"
 msgstr ""
 
-#: configuration/cfg.cfg:644
+#: configuration/cfg.cfg:669
 msgid "Theme(s) activated with this package"
 msgstr ""
 
-#: configuration/cfg.cfg:650
+#: configuration/cfg.cfg:675
 msgid "Thumbnail generation is supported for this filetype"
 msgstr ""
 
-#: configuration/cfg.cfg:655
+#: configuration/cfg.cfg:680
 msgid "Display title or label for this entry"
 msgstr ""
 
-#: configuration/cfg.cfg:662
+#: configuration/cfg.cfg:687
 msgid "To do, @todo"
 msgstr ""
 
-#: configuration/cfg.cfg:665
+#: configuration/cfg.cfg:690
 msgid "Values of this property are automatically translated"
 msgstr ""
 
-#: configuration/cfg.cfg:671
+#: configuration/cfg.cfg:696
 msgid "If a translation is missing, which .pot file gets the new msgid"
 msgstr ""
 
-#: configuration/cfg.cfg:677
+#: configuration/cfg.cfg:702
 msgid "Type of variable"
 msgstr ""
 
-#: configuration/cfg.cfg:712
+#: configuration/cfg.cfg:737
 msgid "URL value"
 msgstr ""
 
-#: configuration/cfg.cfg:717
+#: configuration/cfg.cfg:742
 msgid "URL with all versions of a package and their release dates, with placeholder {package}"
 msgstr ""
 
-#: configuration/cfg.cfg:722
+#: configuration/cfg.cfg:747
 msgid "Image format suitable for web display"
 msgstr ""
 
